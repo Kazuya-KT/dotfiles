@@ -5,6 +5,11 @@ return {
   -- モノレポで Laravel ディレクトリを
   -- ルートにするため
   root_markers = { 'composer.json', '.git' },
+  on_attach = function(client)
+    vim.defer_fn(function()
+      vim.lsp.handlers['workspace/codeLens/refresh'](nil, nil, { client_id = client.id })
+    end, 1500)
+  end,
   settings = {
     intelephense = {
       files = {
@@ -22,6 +27,13 @@ return {
       },
       environment = {
         phpVersion = '8.2.0',
+      },
+      codeLens = {
+        references = { enable = true },
+        implementations = { enable = true },
+        usages = { enable = true },
+        overrides = { enable = true },
+        parent = { enable = true },
       },
     },
   },

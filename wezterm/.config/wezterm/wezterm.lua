@@ -7,12 +7,14 @@ config.automatically_reload_config = true
 --  フォント設定
 -- ================================
 local options = {
-  font = wezterm.font("HackGen Console NF", {
-    weight = "Regular",
-    stretch = "Normal",
-    style = "Normal",
+  font = wezterm.font_with_fallback({
+    { family = "JetBrains Mono", weight = "Regular" },
+    { family = "HackGen Console NF", weight = "Regular" },
   }),
+  harfbuzz_features = { "calt=0", "clig=0", "liga=0" },
   font_size = 14,
+  line_height = 1.2,
+  window_padding = { left = 12, right = 12, top = 8, bottom = 8 },
 
 -- ================================
 --  ウィンドウ関連設定

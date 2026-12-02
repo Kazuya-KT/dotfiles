@@ -4,6 +4,8 @@ vim.opt.tabstop = 4
 vim.opt.shiftwidth = 4
 vim.opt.expandtab = true
 vim.opt.smartindent = true
+-- ヤンク・削除・ペーストを macOS のクリップボード (pbcopy/pbpaste) と共有する
+vim.opt.clipboard = "unnamedplus"
 -- 長い行は画面端で折り返す (折り返した行もインデントを揃える)
 vim.opt.wrap = true
 vim.opt.breakindent = true
